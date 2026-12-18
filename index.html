@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Nathali Belinski 🌸</title>
+  <meta name="description" content="Um pedido sincero de desculpas, alinhamento e namoro — feito especialmente para Nathali Belinski." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Fundo animado de pétalas de cerejeira -->
+  <canvas id="sakura-canvas" aria-hidden="true"></canvas>
+
+  <!-- Áudio de fundo: coloque o arquivo "musica.mp3" dentro de assets/audio/ -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="./assets/audio/musica.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Player flutuante discreto (aparece após entrar no site) -->
+  <div id="music-pill" class="music-pill hidden" role="region" aria-label="Controle de música">
+    <button id="music-toggle" class="music-toggle" type="button" aria-label="Tocar ou pausar música">
+      <span class="music-icon" aria-hidden="true">♪</span>
+      <span class="music-info">
+        <strong id="music-title">De Todos os Loucos do Mundo</strong>
+        <small id="music-status">Nossa música • Clique para pausar</small>
+      </span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       TELA INICIAL (CEREJEIRA + PERGUNTA INTERATIVA)
+       ========================================================= -->
+  <header id="hero-gate" class="hero-gate">
+    <!-- Ilustração decorativa de galhos de cerejeira -->
+    <div class="sakura-tree-backdrop" aria-hidden="true">
+      <svg class="sakura-branch sakura-branch--left" viewBox="0 0 520 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M-20 40 C90 95, 165 130, 260 155 C325 172, 385 162, 445 125" stroke="#4a2232" stroke-width="10" stroke-linecap="round"/>
+        <path d="M130 112 C185 82, 240 50, 315 28" stroke="#4a2232" stroke-width="6" stroke-linecap="round"/>
+        <path d="M210 142 C245 190, 295 225, 355 245" stroke="#4a2232" stroke-width="5" stroke-linecap="round"/>
+        <path d="M55 75 C85 135, 120 185, 175 215" stroke="#4a2232" stroke-width="5.5" stroke-linecap="round"/>
+        <!-- Flores -->
+        <g class="blossom-cluster">
+          <circle cx="145" cy="100" r="18" fill="#f9a8c9" fill-opacity="0.72"/>
+          <circle cx="163" cy="92" r="14" fill="#ffd4e5" fill-opacity="0.85"/>
+          <circle cx="240" cy="64" r="19" fill="#f79ec3" fill-opacity="0.75"/>
+          <circle cx="262" cy="54" r="13" fill="#ffe1ed" fill-opacity="0.9"/>
+          <circle cx="315" cy="30" r="16" fill="#f9a8c9" fill-opacity="0.8"/>
+          <circle cx="288" cy="152" r="21" fill="#f79ec3" fill-opacity="0.7"/>
+          <circle cx="312" cy="144" r="15" fill="#ffd4e5" fill-opacity="0.88"/>
+          <circle cx="385" cy="145" r="20" fill="#f9a8c9" fill-opacity="0.78"/>
+          <circle cx="440" cy="122" r="18" fill="#ffd4e5" fill-opacity="0.85"/>
+          <circle cx="456" cy="134" r="12" fill="#f472b6" fill-opacity="0.6"/>
+          <circle cx="352" cy="240" r="17" fill="#f9a8c9" fill-opacity="0.75"/>
+          <circle cx="368" cy="230" r="12" fill="#ffe6f0" fill-opacity="0.9"/>
+          <circle cx="174" cy="212" r="16" fill="#f9a8c9" fill-opacity="0.75"/>
+          <circle cx="105" cy="152" r="14" fill="#ffd4e5" fill-opacity="0.8"/>
+          <circle cx="62" cy="74" r="18" fill="#f79ec3" fill-opacity="0.78"/>
+        </g>
+      </svg>
+
+      <svg class="sakura-branch sakura-branch--right" viewBox="0 0 520 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M540 70 C430 120, 345 145, 255 162 C190 174, 130 155, 78 118" stroke="#4a2232" stroke-width="10" stroke-linecap="round"/>
+        <path d="M390 130 C335 90, 280 62, 210 42" stroke="#4a2232" stroke-width="6" stroke-linecap="round"/>
+        <path d="M300 152 C265 200, 218 232, 165 250" stroke="#4a2232" stroke-width="5" stroke-linecap="round"/>
+        <g class="blossom-cluster">
+          <circle cx="395" cy="122" r="19" fill="#f9a8c9" fill-opacity="0.75"/>
+          <circle cx="378" cy="112" r="13" fill="#ffe1ed" fill-opacity="0.88"/>
+          <circle cx="290" cy="72" r="18" fill="#f79ec3" fill-opacity="0.75"/>
+          <circle cx="212" cy="44" r="16" fill="#ffd4e5" fill-opacity="0.85"/>
+          <circle cx="240" cy="160" r="20" fill="#f9a8c9" fill-opacity="0.72"/>
+          <circle cx="145" cy="142" r="18" fill="#ffd4e5" fill-opacity="0.85"/>
+          <circle cx="82" cy="116" r="17" fill="#f79ec3" fill-opacity="0.8"/>
+          <circle cx="166" cy="248" r="16" fill="#f9a8c9" fill-opacity="0.75"/>
+          <circle cx="465" cy="95" r="21" fill="#ffd4e5" fill-opacity="0.82"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-card">
+      <span class="tag-pill">PRA NATHALI BELINSKI 🌸</span>
+      <h1 class="hero-title">Antes de qualquer coisa, lê isso aqui numa boa.</h1>
+      <p class="hero-intro">
+        Eu sei que a gente tá brigado e que eu já agi igual um completo esquisito com você.
+        Fiz esse site aqui no fundo de cerejeira pra não deixar mais nada mal resolvido —
+        tem um pedido de desculpas de verdade, umas coisas que quero alinhar contigo e um pedido feito do jeito que você merece.
+      </p>
+
+      <p class="hero-question">Você aceita ouvir o que eu tenho pra te dizer?</p>
+
+      <div id="gate-buttons" class="gate-buttons">
+        <button id="btn-yes-listen" class="btn btn-primary btn-listen-yes" type="button">
+          Sim, quero ouvir
+        </button>
+        <button id="btn-no-listen" class="btn btn-ghost btn-listen-no" type="button">
+          Não
+        </button>
+      </div>
+
+      <p id="bravinha-hint" class="bravinha-hint" aria-live="polite">
+        (por favor minha bravinha)
+      </p>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       CONTEÚDO PRINCIPAL (REVELADO APÓS CLICAR EM "SIM")
+       ========================================================= -->
+  <main id="main-experience" class="main-experience hidden">
+
+    <!-- SEÇÃO 1: QUEM ELA É & PEDIDO DE DESCULPAS -->
+    <section id="desculpas" class="section container reveal">
+      <div class="section-header">
+        <span class="eyebrow">01 • SINCERIDADE</span>
+        <h2>Desculpa por ter sido um completo esquisito</h2>
+      </div>
+
+      <div class="glass-card letter-card">
+        <p>
+          <strong>Nathali</strong>, eu parei pra olhar pra trás e não dá pra fugir da verdade: eu errei feio na forma como conduzi muita coisa entre a gente.
+        </p>
+        <p>
+          Durante muito tempo, foi você quem correu atrás de mim. Você se entregou, sentiu forte, e eu demorei tempo demais pra acompanhar o seu ritmo ao ponto de já ter falado coisas que machucam, como dizer que te amava, mas não tanto quanto você me amava (É, eu penso nisso direto toda vez que penso). Demorei pra perceber o tamanho do que você colocava na mesa.
+        </p>
+        <p>
+          Eu também demorei demais pra te pedir em namoro de verdade. E na única vez em que falei disso, foi no impulso, no meio de uma briga e você teve toda a razão do mundo em recusar. Você nunca mereceu um pedido nascido de desespero ou discussão, você merece calma, certeza e respeito.
+        </p>
+        <p>
+          Além disso eu falei coisas muito cruéis, como mandar você sumir, ficar irritado com o que você estava pedindo, fora que eu não quero que você seja amiga dos meus amigos, quero que você tenha seus amigos também, mas com respeito... Não quero tocar nesse assunto de novo e nem prolongar, pois pra mim já deu por fim.
+        </p>
+        <p class="highlight-paragraph">
+          E o que quero é apenas ficar de boa com minha bravinha..
+        </p>
+
+        <!-- Cena interativa em grande escala estilo Floor 796 -->
+        <div class="nathali-universe">
+          <div id="plaza-root" data-fullpage="false"></div>
+          <div class="plaza-actions-note">
+            <span>Clica nos bonequinhos ou testa o <strong>Achar tudo (10 cantos)</strong> 🐾🌸</span>
+            <a href="./plaza.html" target="_blank" rel="noopener">Abrir gigante em outra aba ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: GALERIA DE FOTOS -->
+    <section id="fotos" class="section container reveal">
+      <div class="section-header">
+        <span class="eyebrow">02 • FOTOS</span>
+        <h2>Uns quadros nossos</h2>
+        <p class="section-subtitle">
+          Separei esse espaço pra guardar nossas fotos aqui.
+        </p>
+      </div>
+
+      <!--
+        COMO COLOCAR SUAS FOTOS:
+        1. Coloque suas imagens na pasta "assets/fotos/" com os nomes foto-1.jpg até foto-6.jpg
+        2. Se quiser mudar as legendas abaixo, basta editar os textos dentro de <figcaption>.
+      -->
+      <div class="photo-grid">
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="./assets/fotos/foto-1.jpg" alt="Momento 1 com Nathali" class="photo-img" />
+            <div class="photo-fallback">
+              <span>📷</span>
+              <small>Adicione <code>assets/fotos/foto-1.jpg</code></small>
+            </div>
+          </div>
+          <figcaption>Seu jeito único de fazer tudo virar arte</figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="./assets/fotos/foto-2.jpg" alt="Momento 2 com Nathali" class="photo-img" />
+            <div class="photo-fallback">
+              <span>📷</span>
+              <small>Adicione <code>assets/fotos/foto-2.jpg</code></small>
+            </div>
+          </div>
+          <figcaption>Quando você chega e muda o clima todo</figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="./assets/fotos/foto-3.jpg" alt="Momento 3 com Nathali" class="photo-img" />
+            <div class="photo-fallback">
+              <span>📷</span>
+              <small>Adicione <code>assets/fotos/foto-3.jpg</code></small>
+            </div>
+          </div>
+          <figcaption>“De todos os loucos do mundo, eu quis você”</figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="./assets/fotos/foto-4.jpg" alt="Momento 4 com Nathali" class="photo-img" />
+            <div class="photo-fallback">
+              <span>📷</span>
+              <small>Adicione <code>assets/fotos/foto-4.jpg</code></small>
+            </div>
+          </div>
+          <figcaption>Daqui pra frente, sem joguinho e sem pressa</figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="./assets/fotos/foto-5.jpg" alt="Momento 5 com Nathali" class="photo-img" />
+            <div class="photo-fallback">
+              <span>📷</span>
+              <small>Adicione <code>assets/fotos/foto-5.jpg</code></small>
+            </div>
+          </div>
+          <figcaption>Sua risada que bagunça minha cabeça</figcaption>
+        </figure>
+
+        <figure class="photo-card">
+          <div class="photo-frame">
+            <img src="./assets/fotos/foto-6.jpg" alt="Momento 6 com Nathali" class="photo-img" />
+            <div class="photo-fallback">
+              <span>📷</span>
+              <small>Adicione <code>assets/fotos/foto-6.jpg</code></small>
+            </div>
+          </div>
+          <figcaption>Nós dois de boa, do jeito que tem que ser</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: PEDIDOS DE ALINHAMENTO -->
+    <section id="alinhamento" class="section container reveal">
+      <div class="section-header">
+        <span class="eyebrow">03 • ALINHAMENTO</span>
+        <h2>Umas coisas pra gente alinhar</h2>
+        <p class="section-subtitle">
+          Sem enrolação: só quero deixar claro o que eu preciso que a gente combine pra ficar bem de verdade. Marca aí o que você acha.
+        </p>
+      </div>
+
+      <div class="alignment-list">
+        <article class="glass-card alignment-card" data-alignment-id="ciumes">
+          <div class="alignment-badge">01 • Respeito</div>
+          <h3>Cada um com seus amigos, sem estender assunto</h3>
+          <p>
+            Como eu falei ali em cima, não quero prolongar esse assunto, só deixar combinado: eu não quero você de amizade com os meus amigos, e quero que você tenha os seus amigos de boa, mas sempre com respeito. Só isso mesmo.
+          </p>
+          <div class="alignment-actions" role="group" aria-label="Resposta para o alinhamento 1">
+            <button type="button" class="choice-btn" data-choice="Combinado 🌸">Combinado 🌸</button>
+            <button type="button" class="choice-btn" data-choice="Vamos conversar sobre isso 💬">Quero conversar sobre isso 💬</button>
+          </div>
+        </article>
+
+        <article class="glass-card alignment-card" data-alignment-id="comunicacao">
+          <div class="alignment-badge">02 • Sem surto</div>
+          <h3>Parar de descontar na raiva</h3>
+          <p>
+            Eu me comprometo a não agir igual esquisito, não mandar você sumir e nem ficar puto com o que você me pede. E quando alguma coisa te incomodar também, só me fala direto na real.
+          </p>
+          <div class="alignment-actions" role="group" aria-label="Resposta para o alinhamento 2">
+            <button type="button" class="choice-btn" data-choice="Combinado 🌸">Combinado 🌸</button>
+            <button type="button" class="choice-btn" data-choice="Vamos conversar sobre isso 💬">Quero conversar sobre isso 💬</button>
+          </div>
+        </article>
+
+        <article class="glass-card alignment-card" data-alignment-id="apoio">
+          <div class="alignment-badge">03 • Lado a lado</div>
+          <h3>Tô contigo nos seus corres de verdade</h3>
+          <p>
+            Eu sei o quanto tá pesado pra você com toda essa luta judicial pelos seus filhos com o abrigo. Quero estar junto pra te apoiar no que você precisar, e nunca mais ser uma dor de cabeça a mais pra você.
+          </p>
+          <div class="alignment-actions" role="group" aria-label="Resposta para o alinhamento 3">
+            <button type="button" class="choice-btn" data-choice="Combinado 🌸">Combinado 🌸</button>
+            <button type="button" class="choice-btn" data-choice="Vamos conversar sobre isso 💬">Quero conversar sobre isso 💬</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="glass-card note-card">
+        <label for="nathali-note" class="note-label">
+          Quer colocar algum pedido seu aqui ou mandar a real do que você tá sentindo? (se quiser)
+        </label>
+        <textarea
+          id="nathali-note"
+          rows="3"
+          placeholder="Escreve aqui o que você quiser alinhar comigo..."
+        ></textarea>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: O PEDIDO OFICIAL DE NAMORO -->
+    <section id="pedido" class="section container reveal">
+      <div class="glass-card proposal-card">
+        <span class="eyebrow">04 • AGORA DO JEITO CERTO</span>
+        <p class="proposal-preface">
+          Dessa vez não é no meio de briga e nem no impulso.
+          “De todos os loucos do mundo, eu quis você.”
+        </p>
+
+        <h2 class="proposal-title">Nathali Belinski, quer namorar comigo?</h2>
+
+        <p class="proposal-signature">— SMB</p>
+
+        <div id="proposal-actions" class="proposal-actions">
+          <button id="btn-accept-proposal" type="button" class="btn btn-primary btn-large">
+            Sim, eu aceito 🌸
+          </button>
+          <button id="btn-talk-first" type="button" class="btn btn-ghost">
+            Quero conversar pessoalmente antes 💬
+          </button>
+        </div>
+
+        <!-- Resultado após resposta -->
+        <div id="proposal-result" class="proposal-result hidden" aria-live="polite">
+          <div id="result-badge" class="result-badge"></div>
+          <p id="result-message" class="result-message"></p>
+          <div class="result-summary-box">
+            <p class="summary-title">Resumo das suas escolhas para mandar pro SMB:</p>
+            <pre id="summary-preview" class="summary-preview"></pre>
+            <div class="summary-actions">
+              <a
+                id="btn-send-whatsapp"
+                href="https://wa.me/5534984265585"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                Enviar direto no WhatsApp do SMB 💬
+              </a>
+              <button id="btn-copy-summary" type="button" class="btn btn-ghost">
+                Copiar resposta 📋
+              </button>
+            </div>
+            <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Pra minha bravinha Nathali Belinski • <strong>SMB</strong></p>
+    </footer>
+  </main>
+
+  <script src="./gif-exporter.js"></script>
+  <script src="./plaza-sim.js"></script>
+  <script src="./plaza-ui.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
